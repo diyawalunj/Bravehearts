@@ -15,19 +15,32 @@ export function SpotlightCard({
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState(0);
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const updatePos = (clientX: number, clientY: number) => {
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    setPos({ x: clientX - rect.left, y: clientY - rect.top });
   };
 
   return (
     <div
       ref={cardRef}
-      onMouseMove={handleMove}
-      onMouseEnter={() => setOpacity(1)}
-      onMouseLeave={() => setOpacity(0)}
+      onPointerEnter={(e) => {
+        updatePos(e.clientX, e.clientY);
+        setOpacity(1);
+      }}
+      onPointerDown={(e) => {
+        updatePos(e.clientX, e.clientY);
+        setOpacity(1);
+      }}
+      onPointerMove={(e) => {
+        if (e.pointerType === 'mouse' || e.buttons > 0) {
+          updatePos(e.clientX, e.clientY);
+        }
+      }}
+      onPointerUp={() => setOpacity(0)}
+      onPointerLeave={() => setOpacity(0)}
+      onPointerCancel={() => setOpacity(0)}
       className={`relative overflow-hidden ${className}`}
     >
       <div

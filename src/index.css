@@ -43,6 +43,12 @@
     outline: 2px solid #d9d9d9;
     outline-offset: 2px;
   }
+
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .tabular-nums {

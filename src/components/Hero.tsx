@@ -28,7 +28,8 @@ export function Hero({ onContactClick }: HeroProps) {
     return () => window.clearInterval(timer);
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const px = (e.clientX / window.innerWidth - 0.5) * -22;
     const py = (e.clientY / window.innerHeight - 0.5) * -14;
     mx.set(px);
@@ -38,8 +39,12 @@ export function Hero({ onContactClick }: HeroProps) {
   return (
     <section
       id="home"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => {
+        mx.set(0);
+        my.set(0);
+      }}
+      onPointerCancel={() => {
         mx.set(0);
         my.set(0);
       }}
@@ -121,8 +126,9 @@ export function Hero({ onContactClick }: HeroProps) {
                   <motion.span
                     key={i}
                     whileHover={{ y: -12, scale: 1.06 }}
+                    whileTap={{ y: -12, scale: 1.08 }}
                     transition={{ type: 'spring', stiffness: 450, damping: 18 }}
-                    className="inline-block cursor-default"
+                    className="inline-block cursor-pointer select-none"
                   >
                     {ch}
                   </motion.span>
@@ -130,8 +136,9 @@ export function Hero({ onContactClick }: HeroProps) {
               </span>
               <motion.span
                 whileHover={{ scale: 1.18, rotate: -6 }}
+                whileTap={{ scale: 1.22, rotate: -8 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 14 }}
-                className="inline-flex cursor-pointer"
+                className="inline-flex cursor-pointer select-none"
               >
                 <PixelHeart
                   variant="light"
@@ -140,8 +147,9 @@ export function Hero({ onContactClick }: HeroProps) {
               </motion.span>
               <motion.span
                 whileHover={{ y: -12, scale: 1.06 }}
+                whileTap={{ y: -12, scale: 1.08 }}
                 transition={{ type: 'spring', stiffness: 450, damping: 18 }}
-                className="inline-block cursor-default"
+                className="inline-block cursor-pointer select-none"
               >
                 S
               </motion.span>

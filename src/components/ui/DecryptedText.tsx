@@ -47,7 +47,8 @@ export function DecryptedText({
   return (
     <span
       className={className}
-      onMouseEnter={() => setTrigger((prev) => prev + 1)}
+      onPointerEnter={() => setTrigger((prev) => prev + 1)}
+      onPointerDown={() => setTrigger((prev) => prev + 1)}
       onFocus={() => setTrigger((prev) => prev + 1)}
     >
       {display}

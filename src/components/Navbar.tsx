@@ -4,10 +4,6 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { CLUB_INFO } from '../data/clubData';
 import { Magnet } from './ui/Magnet';
 
-interface NavbarProps {
-  onContactClick: () => void;
-}
-
 const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
@@ -16,7 +12,7 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact Us', href: '#contact' },
 ];
 
-export function Navbar({ onContactClick }: NavbarProps) {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('home');
 
@@ -38,6 +34,15 @@ export function Navbar({ onContactClick }: NavbarProps) {
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 pt-4 pointer-events-none">
@@ -100,42 +105,52 @@ export function Navbar({ onContactClick }: NavbarProps) {
         </div>
       </div>
 
-      {/* Animated mobile sheet */}
+      {/* Animated mobile sheet with tap-outside backdrop */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-            className="pointer-events-auto md:hidden mt-3 max-w-sm ml-auto rounded-2xl bg-[#0a0a0a]/95 backdrop-blur-2xl border border-white/15 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
-          >
-            <nav className="flex flex-col">
-              {NAV_LINKS.map((link) => (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMenuOpen(false)}
+              aria-hidden="true"
+              className="pointer-events-auto md:hidden fixed inset-0 bg-black/50 backdrop-blur-[2px] -z-10"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+              className="pointer-events-auto md:hidden mt-3 max-w-sm ml-auto rounded-2xl bg-[#0a0a0a]/95 backdrop-blur-2xl border border-white/15 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
+            >
+              <nav className="flex flex-col">
+                {NAV_LINKS.map((link) => (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={() => {
+                      setActiveId(link.id);
+                      setMenuOpen(false);
+                    }}
+                    className="px-4 py-3 rounded-xl font-display text-2xl font-bold uppercase tracking-tight text-white hover:bg-white hover:text-black active:bg-white active:text-black transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
                 <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={() => {
-                    setActiveId(link.id);
-                    setMenuOpen(false);
-                  }}
-                  className="px-4 py-3 rounded-xl font-display text-2xl font-bold uppercase tracking-tight text-white hover:bg-white hover:text-black transition-colors"
+                  href={CLUB_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-2 w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-[#f2f2ef] text-black font-mono text-xs font-semibold uppercase tracking-[0.14em]"
                 >
-                  {link.label}
+                  <span>Join Us!</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onContactClick();
-                }}
-                className="mt-2 w-full py-3 rounded-xl bg-[#f2f2ef] text-black font-mono text-xs font-semibold uppercase tracking-[0.14em] cursor-pointer"
-              >
-                Join / Contact
-              </button>
-            </nav>
-          </motion.div>
+              </nav>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

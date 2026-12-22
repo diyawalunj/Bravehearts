@@ -15,7 +15,8 @@ export function Magnet({ children, className = '', strength = 0.28 }: MagnetProp
   const springX = useSpring(x, { stiffness: 260, damping: 18, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 260, damping: 18, mass: 0.4 });
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -25,7 +26,7 @@ export function Magnet({ children, className = '', strength = 0.28 }: MagnetProp
     y.set(dy * strength);
   };
 
-  const handleLeave = () => {
+  const reset = () => {
     x.set(0);
     y.set(0);
   };
@@ -33,8 +34,10 @@ export function Magnet({ children, className = '', strength = 0.28 }: MagnetProp
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
+      onPointerMove={handleMove}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
+      whileTap={{ scale: 0.94 }}
       style={{ x: springX, y: springY }}
       className={`inline-block ${className}`}
     >

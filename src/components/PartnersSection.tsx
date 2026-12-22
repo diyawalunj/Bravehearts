@@ -47,9 +47,14 @@ export function PartnersSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
-                onMouseEnter={() => setHovered(partner.id)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setHovered(partner.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === 'mouse') setHovered(null);
+                }}
                 onClick={() => setHovered(isActive ? null : partner.id)}
-                className={`relative overflow-hidden transition-colors duration-300 cursor-default ${
+                className={`relative overflow-hidden transition-colors duration-300 cursor-pointer ${
                   isActive
                     ? 'bg-[#f2f2ef] text-black pixel-grid-light'
                     : 'bg-transparent text-white'

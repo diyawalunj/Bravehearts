@@ -20,7 +20,7 @@ export default function App() {
       <ClickSpark sparkColor="#f2f2ef" sparkRadius={28} sparkCount={9} sparkSize={11}>
         <div className="min-h-screen bg-[#050505] text-[#f2f2ef]">
           <ScrollProgress />
-          <Navbar onContactClick={scrollToContact} />
+          <Navbar />
           <main>
             <Hero onContactClick={scrollToContact} />
             <AboutSection />
