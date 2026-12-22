@@ -25,12 +25,16 @@
     color: #ffffff;
     font-family: var(--font-sans);
     color-scheme: dark;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     background-color: #000000;
     color: #ffffff;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+    width: 100%;
   }
 
   /* Optical compensation for light ink on pure black */

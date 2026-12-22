@@ -50,7 +50,7 @@ export function VelocityScrollBand({
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden py-4 select-none bg-[#0a0a0a] border-y border-white/10"
+      className="relative w-full max-w-full overflow-x-clip overflow-y-hidden py-4 select-none bg-[#0a0a0a] border-y border-white/10"
     >
       {/* Smooth edge fade masks */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-32 z-10 bg-gradient-to-r from-[#0a0a0a] to-transparent" />

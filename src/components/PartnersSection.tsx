@@ -74,7 +74,7 @@ export function PartnersSection() {
                     <motion.h3
                       animate={{ x: isActive ? 10 : 0 }}
                       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                      className={`font-display font-extrabold uppercase tracking-tight leading-[0.86] text-[clamp(2.6rem,5.8vw,4.8rem)] transition-colors ${
+                      className={`font-display font-extrabold uppercase tracking-tight leading-[0.86] text-[clamp(2.2rem,5.8vw,4.8rem)] break-words transition-colors ${
                         isActive ? 'text-black' : 'text-white'
                       }`}
                     >

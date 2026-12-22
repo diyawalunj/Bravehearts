@@ -46,7 +46,7 @@ export function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 pt-4 pointer-events-none">
-      <div className="max-w-7xl mx-auto grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-end md:grid md:grid-cols-[1fr_auto_1fr] gap-4">
         {/* Left spacer to keep nav pill centered on desktop */}
         <div className="hidden md:block" aria-hidden="true" />
 

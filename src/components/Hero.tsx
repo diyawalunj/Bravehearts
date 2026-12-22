@@ -99,7 +99,7 @@ export function Hero({ onContactClick }: HeroProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-[11px] font-mono uppercase tracking-[0.14em] text-white"
+              className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 max-w-full px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse-dot" />
               <DecryptedText text={CLUB_INFO.cityShort} animateOnMount />
@@ -119,7 +119,7 @@ export function Hero({ onContactClick }: HeroProps) {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-extrabold text-white uppercase leading-[0.82] tracking-[-0.035em] text-[clamp(4.4rem,15vw,12.5rem)] flex items-center justify-center gap-x-[0.05em] drop-shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+              className="font-display font-extrabold text-white uppercase leading-[0.82] tracking-[-0.035em] text-[clamp(3.6rem,15vw,12.5rem)] flex items-center justify-center gap-x-[0.05em] drop-shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
             >
               <span className="inline-flex">
                 {'BRAVE'.split('').map((ch, i) => (

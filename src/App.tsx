@@ -18,7 +18,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ClickSpark sparkColor="#f2f2ef" sparkRadius={28} sparkCount={9} sparkSize={11}>
-        <div className="min-h-screen bg-[#050505] text-[#f2f2ef]">
+        <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#050505] text-[#f2f2ef]">
           <ScrollProgress />
           <Navbar />
           <main>

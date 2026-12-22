@@ -25,7 +25,7 @@ export function Footer() {
         <div className="flex flex-col items-center text-center gap-8 pb-12 border-b border-black/15">
           <div className="flex flex-col items-center gap-3">
             <PixelHeart variant="dark" className="w-8 h-7" />
-            <p className="font-display text-5xl sm:text-7xl font-extrabold uppercase tracking-tight leading-[0.84]">
+            <p className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight leading-[0.84]">
               {CLUB_INFO.name}
             </p>
           </div>

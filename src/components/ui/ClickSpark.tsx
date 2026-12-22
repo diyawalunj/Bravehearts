@@ -34,7 +34,7 @@ export function ClickSpark({
     if (!ctx) return;
 
     const resize = () => {
-      canvas.width = window.innerWidth;
+      canvas.width = document.documentElement.clientWidth;
       canvas.height = window.innerHeight;
     };
     resize();
@@ -91,7 +91,7 @@ export function ClickSpark({
   };
 
   return (
-    <div onClick={handleClick} className="relative min-h-screen">
+    <div onClick={handleClick} className="relative min-h-screen w-full max-w-full overflow-x-clip">
       <canvas
         ref={canvasRef}
         aria-hidden="true"
