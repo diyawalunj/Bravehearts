@@ -17,7 +17,7 @@ export function PartnersSection() {
       <div className="max-w-7xl mx-auto space-y-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase tracking-tight leading-[0.86] text-white">
-            <BlurText text="BACKED BY." />
+            <BlurText text="PAST COLLABS" />
           </h2>
 
           <Magnet strength={0.2}>
