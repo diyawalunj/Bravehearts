@@ -32,6 +32,7 @@ export const CLUB_INFO = {
   name: 'Bravehearts Run Club',
   shortName: 'Bravehearts',
   handle: '@bravehearts_runclub',
+  email: 'brc.inquiries@gmail.com',
   instagramUrl: 'https://www.instagram.com/bravehearts_runclub/',
   whatsappUrl: 'https://chat.whatsapp.com/D3NZvO5GzpT0VDVkTIVG6F?s=cl&p=a&ilr=1&amv=0',
   logoSrc: '/assets/brc-logo.jpg',

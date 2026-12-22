@@ -62,6 +62,25 @@ export function ContactSection() {
               </span>
             </Magnet>
           </a>
+
+          <a
+            href={`mailto:${CLUB_INFO.email}`}
+            className="group py-8 sm:py-10 flex items-center justify-between gap-4 px-2 sm:px-6 hover:bg-[#f2f2ef] hover:text-black transition-colors duration-200"
+          >
+            <div className="space-y-1 min-w-0">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-white/50 group-hover:text-black/60">
+                Email
+              </span>
+              <p className="font-display text-[clamp(1.45rem,5.2vw,3.75rem)] font-extrabold uppercase tracking-tight leading-none break-all sm:break-normal">
+                <DecryptedText text={CLUB_INFO.email} speed={22} />
+              </p>
+            </div>
+            <Magnet strength={0.3} className="shrink-0">
+              <span className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/25 group-hover:border-black group-hover:bg-black group-hover:text-white transition-colors">
+                <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              </span>
+            </Magnet>
+          </a>
         </div>
       </div>
     </section>
