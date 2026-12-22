@@ -61,7 +61,9 @@ export function Footer() {
 
               <Magnet strength={0.28}>
                 <a
-                  href={`mailto:${CLUB_INFO.email}`}
+                  href={CLUB_INFO.emailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Email brc.inquiries@gmail.com"
                   className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-black/25 bg-[#f2f2ef]/80 text-black hover:bg-black hover:text-white transition-colors"
                 >

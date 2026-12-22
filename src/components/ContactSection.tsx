@@ -64,7 +64,9 @@ export function ContactSection() {
           </a>
 
           <a
-            href={`mailto:${CLUB_INFO.email}`}
+            href={CLUB_INFO.emailUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group py-8 sm:py-10 flex items-center justify-between gap-4 px-2 sm:px-6 hover:bg-[#f2f2ef] hover:text-black transition-colors duration-200"
           >
             <div className="space-y-1 min-w-0">
