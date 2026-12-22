@@ -42,9 +42,6 @@ export function TeamSection() {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
                   />
-                  <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 font-mono text-[10px] text-white tabular-nums">
-                    {member.index}
-                  </span>
                   <figcaption className="absolute bottom-3 left-3 right-3">
                     <span className="block font-display text-2xl font-extrabold uppercase tracking-tight text-white leading-none">
                       <DecryptedText text={member.name} speed={24} />
