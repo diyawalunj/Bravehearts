@@ -153,7 +153,6 @@ export const POINTS_TO_NOTE: string[] = [
   "You don't have to attend every activity. If you just want to come for the run then do that. If you just want to come for the afters, you're free to do so.",
   "You don't need to come with someone. Most people come alone their first time and leave with new friends.",
   "There's no pressure to keep a pace, hit a time, or finish strong. Hell you don't even need to run. You can just walk too.",
-  'Other than our normal runs, Bravehearts also keeps classes, workshops and events from time to time. These are usually paid.',
 ];
 
 export const CLUB_PARTNERS: Partner[] = [
