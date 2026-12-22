@@ -1,0 +1,6 @@
+{
+  "name": "Bravehearts Run Club",
+  "description": "Bravehearts Run Club in Nashik: meet the crew, partners, and ethos behind @bravehearts_runclub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
