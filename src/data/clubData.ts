@@ -34,7 +34,7 @@ export const CLUB_INFO = {
   handle: '@bravehearts_runclub',
   instagramUrl: 'https://www.instagram.com/bravehearts_runclub/',
   whatsappUrl: 'https://chat.whatsapp.com/D3NZvO5GzpT0VDVkTIVG6F?s=cl&p=a&ilr=1&amv=0',
-  logoSrc: '/assets/aistudio/brc_logo_689be114.jpg',
+  logoSrc: '/assets/brc-logo.jpg',
   city: 'Nashik, Maharashtra',
   cityShort: 'Nashik, MH',
 };
